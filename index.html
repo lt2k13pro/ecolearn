@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Sáng Tạo Số - Kiến Tạo Xanh | Học tập bền vững</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary: #2E7D32;
+            --primary-dark: #1B5E20;
+            --primary-light: #4CAF50;
+            --secondary: #FFC107;
+            --accent: #8BC34A;
+            --danger: #F44336;
+            --success: #4CAF50;
+            --warning: #FF9800;
+            --dark: #1F2937;
+            --gray: #6B7280;
+            --light: #F3F4F6;
+            --white: #FFFFFF;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --radius: 16px;
+            --radius-sm: 12px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, 'Inter', sans-serif;
+            background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+            min-height: 100vh;
+            color: var(--dark);
+        }
+
+        /* App Container */
+        .app {
+            max-width: 500px;
+            margin: 0 auto;
+            background: var(--white);
+            min-height: 100vh;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 24px 20px;
+            text-align: center;
+            border-radius: 0 0 24px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-md);
+        }
+
+        .header h1 {
+            font-size: 1.75rem;
+            margin-bottom: 4px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        /* Screens */
+        .screen {
+            display: none;
+            flex: 1;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Content Container */
+        .container {
+            padding: 20px;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.2s ease;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            color: white;
+            padding: 16px 12px;
+            border-radius: var(--radius-sm);
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            opacity: 0.9;
+        }
+
+        .stat-card .value {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        /* Progress Bar */
+        .progress-section {
+            background: var(--light);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #E5E7EB;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-light), var(--primary));
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        /* Lesson Cards */
+        .lesson-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-left: 4px solid var(--primary-light);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .lesson-card.completed {
+            border-left-color: var(--success);
+            background: linear-gradient(135deg, #F1F8E9, #FFFFFF);
+        }
+
+        .lesson-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--primary-dark);
+        }
+
+        .lesson-card p {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-bottom: 12px;
+        }
+
+        .lesson-meta {
+            display: flex;
+            gap: 12px;
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+
+        .lesson-meta span {
+            background: var(--light);
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .completed-badge {
+            display: inline-block;
+            background: var(--success);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        /* Quiz Cards */
+        .quiz-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 16px;
+            cursor: pointer;
+            border: 2px solid #E5E7EB;
+            transition: all 0.2s;
+        }
+
+        .quiz-card.completed {
+            border-color: var(--success);
+            background: #F1F8E9;
+        }
+
+        .quiz-card.locked {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Lesson Content */
+        .lesson-content {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 24px;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .lesson-content h2 {
+            color: var(--primary-dark);
+            margin: 20px 0 12px;
+            font-size: 1.5rem;
+        }
+
+        .lesson-content h3 {
+            color: var(--primary);
+            margin: 16px 0 10px;
+            font-size: 1.2rem;
+        }
+
+        .lesson-content p {
+            margin-bottom: 16px;
+            color: #374151;
+        }
+
+        .lesson-content ul, .lesson-content ol {
+            margin: 12px 0 16px 24px;
+        }
+
+        .lesson-content li {
+            margin-bottom: 8px;
+        }
+
+        /* Quiz Container */
+        .quiz-container {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 24px;
+        }
+
+        .quiz-question {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .quiz-option {
+            padding: 14px 16px;
+            background: var(--light);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .quiz-option:hover {
+            background: #E8F5E9;
+            transform: translateX(4px);
+        }
+
+        .quiz-option.selected {
+            border-color: var(--primary);
+            background: #E8F5E9;
+        }
+
+        /* EcoBot */
+        .chat-container {
+            background: var(--white);
+            border-radius: var(--radius);
+            height: 450px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            line-height: 1.4;
+            font-size: 0.9rem;
+        }
+
+        .message.user {
+            align-self: flex-end;
+            background: var(--primary);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message.bot {
+            align-self: flex-start;
+            background: var(--light);
+            color: var(--dark);
+            border-bottom-left-radius: 4px;
+        }
+
+        .chat-input-area {
+            display: flex;
+            padding: 16px;
+            border-top: 1px solid #E5E7EB;
+            gap: 10px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid #E5E7EB;
+            border-radius: 24px;
+            font-size: 0.9rem;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .chat-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(46,125,50,0.1);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--light);
+            color: var(--dark);
+        }
+
+        .btn-secondary:hover {
+            background: #E5E7EB;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            background: var(--white);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 20px 20px;
+            border-top: 1px solid #E5E7EB;
+            position: sticky;
+            bottom: 0;
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            color: var(--gray);
+            transition: all 0.2s;
+            padding: 6px 12px;
+            border-radius: 30px;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+            background: #E8F5E9;
+        }
+
+        .nav-icon {
+            font-size: 1.5rem;
+        }
+
+        .nav-label {
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        /* Forms */
+        .form-container {
+            max-width: 400px;
+            margin: 40px auto;
+            padding: 32px;
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #E5E7EB;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(46,125,50,0.1);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 24px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Avatar Grid */
+        .avatar-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .avatar-option {
+            text-align: center;
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .avatar-option.selected {
+            border-color: var(--primary);
+            background: #E8F5E9;
+        }
+
+        .avatar-emoji {
+            font-size: 2.5rem;
+        }
+
+        /* Achievements */
+        .achievements-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .achievement-item {
+            background: var(--light);
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            text-align: center;
+        }
+
+        .achievement-item.locked {
+            opacity: 0.5;
+        }
+
+        .achievement-icon {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        /* Back Button */
+        .back-btn {
+            background: var(--light);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .back-btn:hover {
+            background: #E5E7EB;
+        }
+
+        /* Error/Success */
+        .alert {
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            font-size: 0.85rem;
+        }
+
+        .alert-error {
+            background: #FFEBEE;
+            color: var(--danger);
+            border-left: 3px solid var(--danger);
+        }
+
+        .alert-success {
+            background: #E8F5E9;
+            color: var(--success);
+            border-left: 3px solid var(--success);
+        }
+
+        /* Responsive for larger screens */
+        @media (min-width: 768px) {
+            .app {
+                max-width: 800px;
+                margin: 20px auto;
+                border-radius: 32px;
+                overflow: hidden;
+                box-shadow: var(--shadow-lg);
+            }
+
+            .stats-grid {
+                gap: 20px;
+            }
+
+            .stat-card .value {
+                font-size: 2rem;
+            }
+
+            .achievements-list {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .app {
+                max-width: 1000px;
+            }
+        }
+
+        /* Utility */
+        .text-center { text-align: center; }
+        .mt-4 { margin-top: 16px; }
+        .mb-4 { margin-bottom: 16px; }
+        .flex { display: flex; gap: 12px; }
+        .w-100 { width: 100%; }
+    </style>
+</head>
+<body>
+    <div class="app" id="app">
+        <!-- Header -->
+        <div class="header">
+            <h1>🌱 Sáng Tạo Số - Kiến Tạo Xanh</h1>
+            <p>Học tập bền vững trong kỷ nguyên số</p>
+        </div>
+
+        <!-- Login Screen -->
+        <div class="screen" id="loginScreen">
+            <div class="form-container">
+                <h2 class="text-center" style="margin-bottom: 24px;">👋 Đăng nhập</h2>
+                <div id="loginError" class="alert alert-error" style="display: none;"></div>
+                <div class="form-group">
+                    <label>Tên đăng nhập</label>
+                    <input type="text" id="loginUsername" placeholder="Nhập tên đăng nhập">
+                </div>
+                <div class="form-group">
+                    <label>Mật khẩu</label>
+                    <input type="password" id="loginPassword" placeholder="Nhập mật khẩu">
+                </div>
+                <button class="btn btn-primary btn-block" id="loginBtn">Đăng nhập</button>
+                <p class="text-center mt-4" style="color: var(--gray);">
+                    Chưa có tài khoản? <a id="goToRegister" style="color: var(--primary); cursor: pointer;">Đăng ký</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Register Screen -->
+        <div class="screen" id="registerScreen">
+            <div class="form-container">
+                <h2 class="text-center" style="margin-bottom: 24px;">📝 Đăng ký</h2>
+                <div id="registerError" class="alert alert-error" style="display: none;"></div>
+                <div class="form-group">
+                    <label>Tên đăng nhập</label>
+                    <input type="text" id="registerUsername" placeholder="Chọn tên đăng nhập">
+                </div>
+                <div class="form-group">
+                    <label>Mật khẩu</label>
+                    <input type="password" id="registerPassword" placeholder="Tạo mật khẩu">
+                </div>
+                <div class="form-group">
+                    <label>Xác nhận mật khẩu</label>
+                    <input type="password" id="confirmPassword" placeholder="Nhập lại mật khẩu">
+                </div>
+                <button class="btn btn-primary btn-block" id="registerBtn">Đăng ký</button>
+                <p class="text-center mt-4" style="color: var(--gray);">
+                    Đã có tài khoản? <a id="goToLogin" style="color: var(--primary); cursor: pointer;">Đăng nhập</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Home Screen -->
+        <div class="screen" id="homeScreen">
+            <div class="container">
+                <div class="card" style="background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white;">
+                    <h2>Chào mừng, <span id="userName">Học viên</span>! 🌟</h2>
+                    <p>Hãy bắt đầu hành trình khám phá Sáng Tạo Số - Kiến Tạo Xanh</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Tiến độ</h3>
+                        <div class="value" id="homeProgress">0%</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Điểm xanh</h3>
+                        <div class="value" id="homePoints">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Bài đã học</h3>
+                        <div class="value" id="homeLessons">0/3</div>
+                    </div>
+                </div>
+
+                <div class="progress-section">
+                    <div class="progress-label">
+                        <span>📊 Tiến độ học tập</span>
+                        <span id="progressPercent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="homeProgressFill" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="color: var(--primary); margin-bottom: 12px;">💡 Bạn có biết?</h3>
+                    <div id="randomFact" style="padding: 12px; background: var(--light); border-radius: 12px;">
+                        Công nghệ xanh có thể giảm hàng triệu tấn CO₂ mỗi năm!
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="color: var(--primary); margin-bottom: 12px;">🏆 Thành tựu gần đây</h3>
+                    <div id="recentAchievements"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lessons Screen -->
+        <div class="screen" id="lessonsScreen">
+            <div class="container">
+                <h2 style="color: var(--primary-dark); margin-bottom: 16px;">📚 Bài học</h2>
+                <p style="color: var(--gray); margin-bottom: 20px;">Hoàn thành bài học để mở khóa kiểm tra tương ứng</p>
+                <div id="lessonsList"></div>
+            </div>
+        </div>
+
+        <!-- Lesson Content Screen -->
+        <div class="screen" id="lessonContentScreen">
+            <div class="container">
+                <button class="back-btn" id="lessonBackBtn">← Quay lại</button>
+                <div id="lessonContent"></div>
+            </div>
+        </div>
+
+        <!-- Quizzes Screen -->
+        <div class="screen" id="quizzesScreen">
+            <div class="container">
+                <h2 style="color: var(--primary-dark); margin-bottom: 16px;">📝 Kiểm tra</h2>
+                <p style="color: var(--gray); margin-bottom: 20px;">Làm bài kiểm tra sau khi học xong mỗi bài</p>
+                <div id="quizzesList"></div>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div class="screen" id="quizScreen">
+            <div class="container">
+                <button class="back-btn" id="quizBackBtn">← Quay lại</button>
+                <div id="quizContent"></div>
+            </div>
+        </div>
+
+        <!-- EcoBot Screen -->
+        <div class="screen" id="ecobotScreen">
+            <div class="container">
+                <h2 style="color: var(--primary-dark); margin-bottom: 8px;">🤖 EcoBot</h2>
+                <p style="color: var(--gray); margin-bottom: 16px;">Trợ lý Sáng Tạo Số - Kiến Tạo Xanh</p>
+                
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message bot">
+                            👋 Xin chào! Tôi là EcoBot, chuyên gia về Sáng Tạo Số và Kiến Tạo Xanh. Hãy hỏi tôi về công nghệ xanh, IoT, AI, blockchain, môi trường bền vững!
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" class="chat-input" id="chatInput" placeholder="Hỏi tôi về Sáng Tạo Số - Kiến Tạo Xanh...">
+                        <button class="btn btn-primary" id="sendBtn">Gửi</button>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 16px; background: var(--light);">
+                    <h4 style="margin-bottom: 8px;">💡 Câu hỏi gợi ý:</h4>
+                    <p style="font-size: 0.8rem; color: var(--gray);">
+                        • IoT là gì và ứng dụng trong môi trường?<br>
+                        • AI giúp bảo vệ môi trường như thế nào?<br>
+                        • Công nghệ xanh là gì?<br>
+                        • Blockchain trong chuỗi cung ứng xanh?
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Screen -->
+        <div class="screen" id="profileScreen">
+            <div class="container">
+                <div class="card text-center" style="background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white;">
+                    <div style="font-size: 4rem;" id="profileAvatar">👤</div>
+                    <h2 id="profileUsername">Học viên</h2>
+                    <p>Học viên xuất sắc</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Cấp độ</h3>
+                        <div class="value" id="profileLevel">1</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Điểm xanh</h3>
+                        <div class="value" id="profilePoints">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Tiến độ</h3>
+                        <div class="value" id="profileProgress">0%</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="color: var(--primary);">🏆 Thành tựu</h3>
+                    <div class="achievements-list" id="profileAchievements"></div>
+                </div>
+
+                <div class="card">
+                    <h3 style="color: var(--primary);">👥 Đổi avatar</h3>
+                    <div class="avatar-grid" id="avatarGrid"></div>
+                </div>
+
+                <button class="btn btn-secondary btn-block" id="logoutBtn">🚪 Đăng xuất</button>
+                <button class="btn btn-danger btn-block mt-4" id="resetProgressBtn">🔄 Đặt lại tiến độ</button>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav" id="bottomNav">
+            <div class="nav-item" data-screen="homeScreen">
+                <div class="nav-icon">🏠</div>
+                <div class="nav-label">Trang chủ</div>
+            </div>
+            <div class="nav-item" data-screen="lessonsScreen">
+                <div class="nav-icon">📚</div>
+                <div class="nav-label">Bài học</div>
+            </div>
+            <div class="nav-item" data-screen="quizzesScreen">
+                <div class="nav-icon">📝</div>
+                <div class="nav-label">Kiểm tra</div>
+            </div>
+            <div class="nav-item" data-screen="ecobotScreen">
+                <div class="nav-icon">🤖</div>
+                <div class="nav-label">EcoBot</div>
+            </div>
+            <div class="nav-item" data-screen="profileScreen">
+                <div class="nav-icon">👤</div>
+                <div class="nav-label">Tài khoản</div>
+            </div>
+        </div>
+
+        <!-- Result Modal -->
+        <div class="modal" id="resultModal">
+            <div class="modal-content">
+                <div id="resultIcon" style="font-size: 4rem;">🎉</div>
+                <h3 id="resultTitle">Kết quả</h3>
+                <p id="resultMessage"></p>
+                <button class="btn btn-primary btn-block" id="closeResultBtn">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== DỮ LIỆU BÀI HỌC CHI TIẾT ==========
+        const LESSONS = [
+            {
+                id: 1,
+                title: "🌱 Giới thiệu về Sáng Tạo Số và Kiến Tạo Xanh",
+                duration: "15 phút",
+                level: "Cơ bản",
+                content: `
+                    <h2>🏗️ Sáng Tạo Số - Kiến Tạo Xanh: Nền tảng cho Tương lai Bền vững</h2>
+                    
+                    <p><strong>Sáng Tạo Số (Digital Creativity)</strong> là việc sử dụng công nghệ số như AI, IoT, blockchain, big data để tạo ra các giải pháp, sản phẩm và dịch vụ mới. <strong>Kiến Tạo Xanh (Green Construction)</strong> tập trung vào xây dựng và phát triển bền vững với môi trường.</p>
+                    
+                    <h3>📌 1. Sự hội tụ của hai lĩnh vực</h3>
+                    <p>Sự kết hợp giữa sáng tạo số và kiến tạo xanh tạo nên một xu hướng mới: <strong>sử dụng công nghệ để giải quyết các vấn đề môi trường</strong>. Điều này bao gồm:</p>
+                    <ul>
+                        <li><strong>Thiết kế thông minh:</strong> Sử dụng AI và mô phỏng để tối ưu hóa việc sử dụng tài nguyên, giảm 20-30% vật liệu xây dựng.</li>
+                        <li><strong>Giám sát môi trường:</strong> IoT và cảm biến để theo dõi chất lượng không khí, nước theo thời gian thực.</li>
+                        <li><strong>Quản lý năng lượng:</strong> Hệ thống thông minh giúp giảm 25% tiêu thụ năng lượng trong tòa nhà.</li>
+                        <li><strong>Vật liệu bền vững:</strong> Nghiên cứu và phát triển vật liệu thân thiện môi trường, có thể tái chế.</li>
+                    </ul>
+                    
+                    <h3>📊 2. Tác động đến phát triển bền vững</h3>
+                    <p>Theo báo cáo của <strong>Liên Hợp Quốc</strong>, công nghệ số có thể giúp giảm 15% lượng khí thải carbon toàn cầu vào năm 2030 nếu được triển khai đúng cách. Các lĩnh vực chính:</p>
+                    <ol>
+                        <li><strong>Nông nghiệp thông minh:</strong> Giảm 30% lượng nước tưới tiêu, tăng 20% năng suất</li>
+                        <li><strong>Giao thông thông minh:</strong> Giảm 20% nhiên liệu tiêu thụ, giảm ùn tắc</li>
+                        <li><strong>Tòa nhà thông minh:</strong> Tiết kiệm 25% năng lượng, giảm 30% chi phí vận hành</li>
+                        <li><strong>Sản xuất thông minh:</strong> Giảm 40% chất thải công nghiệp</li>
+                    </ol>
+                    
+                    <h3>🌏 3. Cơ hội và thách thức tại Việt Nam</h3>
+                    <p><strong>Cơ hội:</strong> Dân số trẻ, tốc độ số hóa nhanh, chính sách hỗ trợ từ Chính phủ, nhu cầu phát triển bền vững ngày càng cao.</p>
+                    <p><strong>Thách thức:</strong> Thiếu hạ tầng công nghệ đồng bộ, nguồn nhân lực chất lượng cao còn hạn chế, nhận thức về phát triển bền vững chưa đầy đủ.</p>
+                    
+                    <p><strong>💡 Kết luận:</strong> Sự kết hợp giữa sáng tạo số và kiến tạo xanh không chỉ là xu hướng mà là yêu cầu tất yếu cho phát triển bền vững. Mỗi cá nhân, tổ chức cần nhận thức và hành động để tận dụng cơ hội này.</p>
+                `,
+                quiz: {
+                    questions: [
+                        { text: "Sáng Tạo Số (Digital Creativity) là gì?", options: ["Sử dụng công nghệ số để tạo giải pháp mới", "Chỉ phát triển phần mềm", "Sáng tạo nghệ thuật số", "Mua bán thiết bị số"], correct: 0 },
+                        { text: "Theo Liên Hợp Quốc, công nghệ số có thể giảm bao nhiêu % khí thải carbon toàn cầu vào 2030?", options: ["5%", "15%", "25%", "35%"], correct: 1 },
+                        { text: "Nông nghiệp thông minh có thể giảm bao nhiêu % lượng nước tưới tiêu?", options: ["15%", "30%", "45%", "60%"], correct: 1 },
+                        { text: "Tòa nhà thông minh có thể tiết kiệm bao nhiêu % năng lượng?", options: ["15%", "25%", "35%", "45%"], correct: 1 },
+                        { text: "IoT trong giám sát môi trường chủ yếu sử dụng công nghệ nào?", options: ["Cảm biến theo dõi chất lượng không khí/nước", "Vệ tinh", "Máy tính để bàn", "Điện thoại cơ bản"], correct: 0 },
+                        { text: "Sản xuất thông minh có thể giảm bao nhiêu % chất thải công nghiệp?", options: ["25%", "40%", "55%", "70%"], correct: 1 },
+                        { text: "Giao thông thông minh giúp giảm bao nhiêu % nhiên liệu tiêu thụ?", options: ["10%", "20%", "30%", "40%"], correct: 1 },
+                        { text: "Một thách thức của Việt Nam trong lĩnh vực này là gì?", options: ["Thiếu hạ tầng công nghệ đồng bộ", "Quá nhiều nhân lực", "Không có chính sách", "Người dân không quan tâm"], correct: 0 },
+                        { text: "Công nghệ số giúp giảm tác động đến môi trường bằng cách nào?", options: ["Tối ưu hóa sử dụng tài nguyên", "Tăng tiêu thụ năng lượng", "Sản xuất nhiều hơn", "Không có tác động"], correct: 0 },
+                        { text: "Kiến Tạo Xanh tập trung vào điều gì?", options: ["Xây dựng bền vững với môi trường", "Xây công trình màu xanh", "Trồng cây xanh", "Sản xuất vật liệu"], correct: 0 }
+                    ]
+                }
+            },
+            {
+                id: 2,
+                title: "🤖 Trí tuệ Nhân tạo (AI) và Bền vững Môi trường",
+                duration: "20 phút",
+                level: "Trung cấp",
+                content: `
+                    <h2>🧠 Trí tuệ Nhân tạo: Công cụ mạnh mẽ cho Phát triển Bền vững</h2>
+                    
+                    <p>Trí tuệ nhân tạo (AI) không chỉ thay đổi cách chúng ta làm việc mà còn trở thành công cụ quan trọng trong bảo vệ môi trường và phát triển bền vững.</p>
+                    
+                    <h3>🛰️ 1. AI trong Giám sát và Bảo vệ Môi trường</h3>
+                    <p><strong>Phân tích dữ liệu vệ tinh:</strong> AI có thể phân tích hình ảnh vệ tinh để theo dõi nạn phá rừng với độ chính xác lên đến 95%, phát hiện sớm cháy rừng, giám sát chất lượng nước biển và đánh giá tác động của biến đổi khí hậu.</p>
+                    <p><strong>Bảo tồn đa dạng sinh học:</strong> AI nhận diện loài qua tiếng kêu và hình ảnh, theo dõi di cư của động vật, phát hiện săn bắt trái phép qua camera trap.</p>
+                    
+                    <h3>💧 2. AI trong Quản lý Tài nguyên</h3>
+                    <p><strong>Quản lý nước thông minh:</strong> AI dự báo nhu cầu nước theo thời gian thực, phát hiện rò rỉ đường ống nhanh hơn 10 lần so với phương pháp thủ công, tối ưu hóa hệ thống tưới tiêu.</p>
+                    <p><strong>Quản lý chất thải:</strong> Robot phân loại rác sử dụng AI đạt độ chính xác 99%, tối ưu hóa tuyến đường thu gom rác, dự báo lượng rác thải.</p>
+                    
+                    <h3>⚡ 3. AI trong Năng lượng Bền vững</h3>
+                    <p><strong>Tối ưu hóa sản xuất năng lượng tái tạo:</strong> AI dự báo sản lượng điện mặt trời và gió, tự động điều chỉnh turbine, quản lý lưới điện thông minh, cân bằng cung cầu năng lượng.</p>
+                    <p><strong>Case study Google:</strong> Sử dụng AI để tối ưu hệ thống làm mát data center, giảm 40% năng lượng tiêu thụ cho làm mát.</p>
+                    <p><strong>Case study Microsoft:</strong> AI dự báo năng lượng gió, tăng hiệu quả sản xuất điện lên 20%.</p>
+                    
+                    <h3>🌿 4. Green AI và Thách thức Đạo đức</h3>
+                    <p><strong>Green AI</strong> là xu hướng phát triển AI tiết kiệm năng lượng và thân thiện môi trường. Các thách thức bao gồm: tiêu thụ năng lượng của chính hệ thống AI, bias trong dữ liệu huấn luyện, quyền riêng tư trong thu thập dữ liệu môi trường.</p>
+                    
+                    <p><strong>💡 Tương lai:</strong> AI sẽ trở thành công cụ không thể thiếu trong công cuộc chống biến đổi khí hậu, với khả năng xử lý lượng dữ liệu khổng lồ và đưa ra quyết định tối ưu.</p>
+                `,
+                quiz: {
+                    questions: [
+                        { text: "AI phân tích ảnh vệ tinh có thể theo dõi nạn phá rừng với độ chính xác bao nhiêu?", options: ["75%", "85%", "95%", "99%"], correct: 2 },
+                        { text: "AI trong quản lý nước có thể phát hiện rò rỉ nhanh hơn phương pháp thủ công bao nhiêu lần?", options: ["5 lần", "10 lần", "15 lần", "20 lần"], correct: 1 },
+                        { text: "Robot phân loại rác sử dụng AI có độ chính xác bao nhiêu?", options: ["85%", "90%", "95%", "99%"], correct: 3 },
+                        { text: "Google sử dụng AI để giảm bao nhiêu % năng lượng làm mát data center?", options: ["20%", "40%", "60%", "80%"], correct: 1 },
+                        { text: "Green AI là gì?", options: ["AI tiết kiệm năng lượng", "AI màu xanh", "AI trồng cây", "AI chạy bằng mặt trời"], correct: 0 },
+                        { text: "AI có thể dự báo hạn hán trước bao lâu?", options: ["1 tháng", "3 tháng", "6 tháng", "1 năm"], correct: 2 },
+                        { text: "Microsoft dùng AI dự báo năng lượng gió tăng hiệu quả bao nhiêu %?", options: ["10%", "20%", "30%", "40%"], correct: 1 },
+                        { text: "AI trong bảo tồn động vật có thể làm gì?", options: ["Nhận diện loài qua tiếng kêu", "Tạo loài mới", "Huấn luyện xiếc", "Nuôi nhốt"], correct: 0 },
+                        { text: "Vấn đề đạo đức của AI trong môi trường là gì?", options: ["Tiêu thụ năng lượng", "AI thống trị thế giới", "Quá thông minh", "Không có vấn đề"], correct: 0 },
+                        { text: "AI giúp tối ưu hóa sản xuất năng lượng tái tạo bằng cách nào?", options: ["Dự báo sản lượng", "Tăng giá điện", "Giảm số lượng turbine", "Chỉ báo thời tiết"], correct: 0 }
+                    ]
+                }
+            },
+            {
+                id: 3,
+                title: "🌐 Internet vạn vật (IoT) và Thành phố Thông minh Bền vững",
+                duration: "25 phút",
+                level: "Nâng cao",
+                content: `
+                    <h2>📡 Internet of Things: Mạng lưới Thần kinh của Thành phố Thông minh</h2>
+                    
+                    <p>Internet of Things (IoT) tạo ra một hệ thống các thiết bị kết nối, thu thập và chia sẻ dữ liệu, biến thành phố thành một thực thể sống, thở và có thể tối ưu hóa cho tính bền vững.</p>
+                    
+                    <h3>🏙️ 1. Kiến trúc IoT cho Thành phố Xanh</h3>
+                    <p><strong>Lớp cảm biến:</strong> Cảm biến chất lượng không khí (PM2.5, CO2), cảm biến mực nước, cảm biến giao thông, cảm biến năng lượng.</p>
+                    <p><strong>Lớp mạng:</strong> LPWAN (tiêu thụ ít năng lượng), 5G tốc độ cao, LoRaWAN kết nối xa, Mesh Network khả năng phục hồi cao.</p>
+                    <p><strong>Lớp ứng dụng:</strong> Quản lý giao thông thông minh, chiếu sáng thông minh, quản lý chất thải thông minh.</p>
+                    
+                    <h3>💡 2. Ứng dụng IoT trong Quản lý Tài nguyên Đô thị</h3>
+                    <p><strong>Quản lý nước thông minh:</strong> Phát hiện rò rỉ trong ống dẫn, đồng hồ nước thông minh theo dõi tiêu thụ, tiết kiệm 40% lượng nước thất thoát.</p>
+                    <p><strong>Quản lý chất thải thông minh:</strong> Thùng rác có cảm biến báo khi đầy, tối ưu lộ trình thu gom, giảm 30% chi phí vận hành.</p>
+                    <p><strong>Chiếu sáng đô thị thông minh:</strong> Đèn đường IoT tự động điều chỉnh độ sáng, tiết kiệm đến 70% năng lượng so với đèn truyền thống.</p>
+                    
+                    <h3>🚦 3. IoT trong Giao thông Bền vững</h3>
+                    <p><strong>Hệ thống giao thông thông minh:</strong> Đèn giao thông tự động điều chỉnh theo lưu lượng, giảm 25% thời gian chờ, giảm 20% khí thải. Quản lý bãi đỗ xe thông minh giảm 30% thời gian tìm chỗ đỗ.</p>
+                    
+                    <h3>🌏 4. Case Study và Tương lai</h3>
+                    <p><strong>Singapore:</strong> Thành phố thông minh hàng đầu với 100% đèn đường IoT, hệ thống giao thông tự động giảm 30% thời gian di chuyển, quản lý nước tiết kiệm 40%.</p>
+                    <p><strong>Thách thức:</strong> Bảo mật (hàng triệu thiết bị dễ bị tấn công), tiêu thụ năng lượng của thiết bị, khoảng cách số.</p>
+                    <p><strong>Xu hướng tương lai:</strong> AIoT (AI + IoT), Energy Harvesting (thiết bị tự cấp năng lượng), Digital Twin (bản sao số của thành phố).</p>
+                    
+                    <p><strong>💡 Kết luận:</strong> IoT là nền tảng cốt lõi của thành phố thông minh bền vững, giúp tối ưu hóa tài nguyên, nâng cao chất lượng sống và bảo vệ môi trường.</p>
+                `,
+                quiz: {
+                    questions: [
+                        { text: "Đèn đường IoT có thể tiết kiệm bao nhiêu % năng lượng?", options: ["40%", "60%", "70%", "90%"], correct: 2 },
+                        { text: "Thùng rác thông minh giúp giảm bao nhiêu % chi phí vận hành?", options: ["15%", "30%", "45%", "60%"], correct: 1 },
+                        { text: "Singapore giảm bao nhiêu % thời gian di chuyển nhờ IoT?", options: ["20%", "30%", "40%", "50%"], correct: 1 },
+                        { text: "LPWAN trong IoT là gì?", options: ["Mạng diện rộng ít năng lượng", "Mạng wifi", "Mạng 5G", "Mạng cáp quang"], correct: 0 },
+                        { text: "Hệ thống đèn giao thông thông minh giảm bao nhiêu % thời gian chờ?", options: ["15%", "25%", "35%", "45%"], correct: 1 },
+                        { text: "Digital Twin trong thành phố thông minh là gì?", options: ["Bản sao số của thành phố", "Game mô phỏng", "Bản đồ 3D", "Hệ thống camera"], correct: 0 },
+                        { text: "IoT giúp quản lý nước tiết kiệm bao nhiêu % nước thất thoát?", options: ["20%", "40%", "60%", "80%"], correct: 1 },
+                        { text: "Thách thức bảo mật lớn nhất của IoT là gì?", options: ["Hàng triệu thiết bị dễ bị tấn công", "Không có bảo mật", "Quá đắt", "Không cần bảo mật"], correct: 0 },
+                        { text: "Energy Harvesting trong IoT là gì?", options: ["Thiết bị tự cấp năng lượng", "Tiết kiệm pin", "Sạc không dây", "Pin mặt trời"], correct: 0 },
+                        { text: "AIoT là sự kết hợp giữa AI và gì?", options: ["IoT", "Blockchain", "Cloud", "Big Data"], correct: 0 }
+                    ]
+                }
+            }
+        ];
+
+        // ========== STATE QUẢN LÝ ==========
+        let currentUser = null;
+        let users = {};
+
+        // Load/Save
+        function saveState() {
+            localStorage.setItem('greenTechUsers', JSON.stringify(users));
+            if (currentUser) localStorage.setItem('greenTechCurrentUser', currentUser);
+            else localStorage.removeItem('greenTechCurrentUser');
+        }
+
+        function loadState() {
+            const saved = localStorage.getItem('greenTechUsers');
+            if (saved) users = JSON.parse(saved);
+            const savedUser = localStorage.getItem('greenTechCurrentUser');
+            if (savedUser && users[savedUser]) currentUser = savedUser;
+        }
+
+        // Helper functions
+        function getProgress() {
+            if (!currentUser || !users[currentUser]) return 0;
+            const user = users[currentUser];
+            const completed = user.completedLessons?.length || 0;
+            return Math.round((completed / LESSONS.length) * 100);
+        }
+
+        function getPoints() {
+            return users[currentUser]?.points || 0;
+        }
+
+        function addPoints(amount) {
+            if (!currentUser) return;
+            users[currentUser].points = (users[currentUser].points || 0) + amount;
+            saveState();
+        }
+
+        function completeLesson(lessonId) {
+            const user = users[currentUser];
+            if (!user.completedLessons) user.completedLessons = [];
+            if (!user.completedLessons.includes(lessonId)) {
+                user.completedLessons.push(lessonId);
+                addPoints(50);
+                checkAchievements();
+                saveState();
+                return true;
+            }
+            return false;
+        }
+
+        function isLessonCompleted(lessonId) {
+            return users[currentUser]?.completedLessons?.includes(lessonId) || false;
+        }
+
+        function getQuizScore(lessonId) {
+            return users[currentUser]?.quizScores?.[lessonId] || null;
+        }
+
+        function setQuizScore(lessonId, score, total) {
+            if (!users[currentUser].quizScores) users[currentUser].quizScores = {};
+            users[currentUser].quizScores[lessonId] = { score, total, passed: score >= 7 };
+            if (score >= 7) addPoints(30);
+            checkAchievements();
+            saveState();
+        }
+
+        // Thành tựu
+        function checkAchievements() {
+            const user = users[currentUser];
+            if (!user.achievements) user.achievements = [];
+            const completedCount = user.completedLessons?.length || 0;
+            const quizPassed = Object.values(user.quizScores || {}).filter(q => q.passed).length;
+            
+            const achievements = [
+                { id: "first_lesson", name: "🌱 Người học đầu tiên", desc: "Hoàn thành 1 bài học", condition: completedCount >= 1, icon: "🌱" },
+                { id: "scholar", name: "📖 Học giả", desc: "Hoàn thành 3 bài học", condition: completedCount >= 3, icon: "📖" },
+                { id: "quiz_master", name: "🎯 Bậc thầy", desc: "Đỗ 3 bài kiểm tra", condition: quizPassed >= 3, icon: "🎯" },
+                { id: "green_points", name: "💚 Điểm xanh", desc: "Đạt 200 điểm", condition: (user.points || 0) >= 200, icon: "💚" },
+                { id: "eco_champion", name: "🏆 Nhà vô địch", desc: "Đạt 500 điểm", condition: (user.points || 0) >= 500, icon: "🏆" }
+            ];
+            
+            achievements.forEach(ach => {
+                if (ach.condition && !user.achievements.includes(ach.id)) {
+                    user.achievements.push(ach.id);
+                }
+            });
+        }
+
+        // EcoBot
+        function getBotResponse(message) {
+            const msg = message.toLowerCase();
+            if (msg.includes("iot") || msg.includes("internet of things") || msg.includes("vạn vật")) {
+                return "📡 IoT (Internet of Things) là mạng lưới thiết bị kết nối internet, thu thập và chia sẻ dữ liệu. Trong Kiến Tạo Xanh, IoT giúp giám sát chất lượng không khí, quản lý năng lượng thông minh, tối ưu hóa giao thông, tiết kiệm đến 70% năng lượng chiếu sáng đô thị!";
+            }
+            if (msg.includes("ai") || msg.includes("trí tuệ nhân tạo")) {
+                return "🤖 AI (Trí tuệ nhân tạo) giúp phân tích dữ liệu môi trường, dự báo thiên tai, phát hiện rò rỉ nước, phân loại rác với độ chính xác 99%. Google dùng AI giảm 40% năng lượng làm mát data center!";
+            }
+            if (msg.includes("blockchain") || msg.includes("chuỗi khối")) {
+                return "⛓️ Blockchain đảm bảo tính minh bạch trong chuỗi cung ứng xanh, truy xuất nguồn gốc sản phẩm, giao dịch tín chỉ carbon tự động, giảm 70% chi phí trung gian!";
+            }
+            if (msg.includes("công nghệ xanh") || msg.includes("green tech")) {
+                return "🌿 Công nghệ xanh là các công nghệ thân thiện môi trường: năng lượng tái tạo, IoT, AI, blockchain. Có thể giảm 15% khí thải carbon toàn cầu vào 2030!";
+            }
+            if (msg.includes("môi trường") || msg.includes("environment")) {
+                return "🌏 Môi trường là hệ thống các yếu tố tự nhiên và nhân tạo bao quanh con người. Công nghệ số giúp bảo vệ môi trường qua giám sát ô nhiễm, quản lý tài nguyên, tối ưu năng lượng. Hãy học bài để hiểu thêm!";
+            }
+            if (msg.includes("thành phố thông minh") || msg.includes("smart city")) {
+                return "🏙️ Thành phố thông minh sử dụng IoT, AI để quản lý giao thông, năng lượng, chất thải. Singapore là hình mẫu với 100% đèn đường IoT, giảm 30% thời gian di chuyển!";
+            }
+            if (msg.includes("xin chào") || msg.includes("hello") || msg.includes("hi")) {
+                return "👋 Xin chào! Tôi là EcoBot, trợ lý về Sáng Tạo Số - Kiến Tạo Xanh. Hãy hỏi tôi về IoT, AI, blockchain, công nghệ xanh, môi trường bền vững nhé!";
+            }
+            if (msg.includes("cảm ơn") || msg.includes("thank")) {
+                return "❤️ Cảm ơn bạn! Hãy tiếp tục học tập để trở thành người tiên phong trong Kiến Tạo Xanh nhé!";
+            }
+            return "🤔 Tôi chuyên về Sáng Tạo Số và Kiến Tạo Xanh. Bạn có thể hỏi tôi về: IoT, AI, Blockchain, Công nghệ xanh, Thành phố thông minh, Môi trường bền vững. Hãy thử lại với câu hỏi khác nhé!";
+        }
+
+        // UI Rendering
+        function renderHome() {
+            const user = users[currentUser];
+            const progress = getProgress();
+            document.getElementById('userName').textContent = user?.username || "Học viên";
+            document.getElementById('homeProgress').textContent = progress + "%";
+            document.getElementById('homePoints').textContent = user?.points || 0;
+            document.getElementById('homeLessons').textContent = `${user?.completedLessons?.length || 0}/3`;
+            document.getElementById('progressPercent').textContent = progress + "%";
+            document.getElementById('homeProgressFill').style.width = progress + "%";
+            
+            const facts = [
+                "Công nghệ xanh có thể giảm hàng triệu tấn CO₂ mỗi năm!",
+                "AI trong nông nghiệp giảm 30% lượng nước tưới tiêu!",
+                "Đèn đường IoT tiết kiệm 70% năng lượng!",
+                "Blockchain giúp truy xuất nguồn gốc sản phẩm xanh!",
+                "Singapore giảm 30% thời gian di chuyển nhờ IoT!"
+            ];
+            document.getElementById('randomFact').innerHTML = facts[Math.floor(Math.random() * facts.length)];
+            
+            const achievements = user?.achievements || [];
+            const recent = document.getElementById('recentAchievements');
+            recent.innerHTML = achievements.length ? achievements.slice(-3).map(a => {
+                const icons = { first_lesson: "🌱", scholar: "📖", quiz_master: "🎯", green_points: "💚", eco_champion: "🏆" };
+                return `<div style="padding: 8px; background: var(--light); border-radius: 8px; margin-bottom: 8px;">${icons[a] || "🏆"} Thành tựu đã đạt</div>`;
+            }).join('') : '<div style="color: var(--gray);">Chưa có thành tựu. Hãy bắt đầu học!</div>';
+        }
+
+        function renderLessons() {
+            const container = document.getElementById('lessonsList');
+            container.innerHTML = LESSONS.map(lesson => `
+                <div class="lesson-card ${isLessonCompleted(lesson.id) ? 'completed' : ''}" onclick="openLesson(${lesson.id})">
+                    <h3>${lesson.title}</h3>
+                    <p>${lesson.content.split('<p>')[1]?.split('</p>')[0]?.substring(0, 100) || 'Khám phá nội dung chi tiết...'}...</p>
+                    <div class="lesson-meta">
+                        <span>⏱️ ${lesson.duration}</span>
+                        <span>📊 ${lesson.level}</span>
+                        ${isLessonCompleted(lesson.id) ? '<span class="completed-badge">✓ Đã hoàn thành</span>' : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openLesson(id) {
+            const lesson = LESSONS.find(l => l.id === id);
+            document.getElementById('lessonContent').innerHTML = `
+                ${lesson.content}
+                ${!isLessonCompleted(id) ? `<button class="btn btn-primary btn-block mt-4" onclick="completeAndBack(${id})">✅ Hoàn thành bài học</button>` : '<div class="alert alert-success">🎉 Bạn đã hoàn thành bài học này!</div>'}
+            `;
+            showScreen('lessonContentScreen');
+        }
+
+        window.completeAndBack = function(id) {
+            if (completeLesson(id)) {
+                alert("🎉 Chúc mừng! Bạn nhận được 50 điểm xanh!");
+                renderHome();
+                renderLessons();
+                renderQuizzes();
+                showScreen('lessonsScreen');
+            }
+        };
+
+        function renderQuizzes() {
+            const container = document.getElementById('quizzesList');
+            container.innerHTML = LESSONS.map(lesson => {
+                const completed = isLessonCompleted(lesson.id);
+                const score = getQuizScore(lesson.id);
+                const isLocked = !completed;
+                return `
+                    <div class="quiz-card ${score ? 'completed' : ''} ${isLocked ? 'locked' : ''}" onclick="${!isLocked ? `startQuiz(${lesson.id})` : ''}">
+                        <h3>📝 Kiểm tra: ${lesson.title}</h3>
+                        <p>${lesson.quiz.questions.length} câu hỏi trắc nghiệm</p>
+                        <div class="lesson-meta">
+                            ${!completed ? '<span>🔒 Cần hoàn thành bài học trước</span>' : (score ? `<span>✅ Điểm: ${score.score}/${score.total} - ${score.passed ? 'Đã đỗ' : 'Chưa đỗ'}</span>` : '<span>📋 Sẵn sàng làm bài</span>')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        let currentQuizLesson = null;
+        let currentAnswers = [];
+        
+        window.startQuiz = function(lessonId) {
+            const lesson = LESSONS.find(l => l.id === lessonId);
+            if (!isLessonCompleted(lessonId)) {
+                alert("❌ Bạn cần hoàn thành bài học trước khi làm kiểm tra!");
+                return;
+            }
+            currentQuizLesson = lesson;
+            currentAnswers = new Array(lesson.quiz.questions.length).fill(null);
+            renderQuizQuestion(0);
+            showScreen('quizScreen');
+        };
+        
+        function renderQuizQuestion(index) {
+            const lesson = currentQuizLesson;
+            const q = lesson.quiz.questions[index];
+            const container = document.getElementById('quizContent');
+            container.innerHTML = `
+                <div class="quiz-container">
+                    <div class="quiz-question">Câu ${index + 1}/${lesson.quiz.questions.length}: ${q.text}</div>
+                    <div class="quiz-options" id="quizOptions">
+                        ${q.options.map((opt, i) => `
+                            <div class="quiz-option ${currentAnswers[index] === i ? 'selected' : ''}" data-opt="${i}">${opt}</div>
+                        `).join('')}
+                    </div>
+                    <div class="flex" style="justify-content: space-between; margin-top: 24px;">
+                        ${index > 0 ? `<button class="btn btn-secondary" onclick="prevQuestion()">← Câu trước</button>` : '<div></div>'}
+                        ${index < lesson.quiz.questions.length - 1 ? 
+                            `<button class="btn btn-primary" id="nextBtn">Câu tiếp theo →</button>` : 
+                            `<button class="btn btn-success" id="submitBtn">📝 Nộp bài</button>`}
+                    </div>
+                </div>
+            `;
+            
+            document.querySelectorAll('.quiz-option').forEach(opt => {
+                opt.addEventListener('click', () => {
+                    document.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
+                    opt.classList.add('selected');
+                    currentAnswers[index] = parseInt(opt.dataset.opt);
+                });
+            });
+            
+            const nextBtn = document.getElementById('nextBtn');
+            if (nextBtn) nextBtn.onclick = () => renderQuizQuestion(index + 1);
+            const submitBtn = document.getElementById('submitBtn');
+            if (submitBtn) submitBtn.onclick = () => submitQuiz();
+        }
+        
+        window.prevQuestion = function() {
+            const current = currentAnswers.findIndex(a => a === null);
+            const idx = currentAnswers.findIndex((a, i) => a === null && i > 0);
+            renderQuizQuestion(idx >= 0 ? idx - 1 : currentAnswers.length - 1);
+        };
+        
+        function submitQuiz() {
+            if (currentAnswers.some(a => a === null)) {
+                alert("⚠️ Vui lòng trả lời tất cả câu hỏi!");
+                return;
+            }
+            const lesson = currentQuizLesson;
+            let correct = 0;
+            lesson.quiz.questions.forEach((q, i) => {
+                if (currentAnswers[i] === q.correct) correct++;
+            });
+            const passed = correct >= 7;
+            setQuizScore(lesson.id, correct, lesson.quiz.questions.length);
+            
+            document.getElementById('resultIcon').textContent = passed ? "🎉" : "📚";
+            document.getElementById('resultTitle').textContent = passed ? "Chúc mừng!" : "Cần cố gắng hơn";
+            document.getElementById('resultMessage').innerHTML = `
+                Bạn đạt ${correct}/${lesson.quiz.questions.length} điểm.<br>
+                ${passed ? '✨ Bạn nhận được 30 điểm xanh!' : '💪 Hãy ôn tập lại bài học và thử lại!'}<br>
+                ${passed ? '🎯 Tiếp tục học bài tiếp theo nhé!' : '📖 Điểm đỗ: 7/10 (70%)'}
+            `;
+            document.getElementById('resultModal').classList.add('active');
+            
+            renderHome();
+            renderQuizzes();
+        }
+        
+        function renderProfile() {
+            const user = users[currentUser];
+            const progress = getProgress();
+            const level = Math.floor((user?.points || 0) / 100) + 1;
+            document.getElementById('profileUsername').textContent = user?.username || "Học viên";
+            document.getElementById('profilePoints').textContent = user?.points || 0;
+            document.getElementById('profileProgress').textContent = progress + "%";
+            document.getElementById('profileLevel').textContent = level;
+            
+            const avatars = ["👤", "🌱", "🤖", "💚", "🌿", "🏆"];
+            document.getElementById('avatarGrid').innerHTML = avatars.map((av, i) => `
+                <div class="avatar-option ${user?.avatar === i ? 'selected' : ''}" onclick="setAvatar(${i})">
+                    <div class="avatar-emoji">${av}</div>
+                </div>
+            `).join('');
+            
+            const achievements = user?.achievements || [];
+            const achievementIcons = { first_lesson: "🌱", scholar: "📖", quiz_master: "🎯", green_points: "💚", eco_champion: "🏆" };
+            const achievementNames = { first_lesson: "Người học đầu tiên", scholar: "Học giả", quiz_master: "Bậc thầy", green_points: "Điểm xanh", eco_champion: "Nhà vô địch" };
+            const container = document.getElementById('profileAchievements');
+            container.innerHTML = Object.keys(achievementIcons).map(id => `
+                <div class="achievement-item ${!achievements.includes(id) ? 'locked' : ''}">
+                    <div class="achievement-icon">${achievementIcons[id]}</div>
+                    <div>${achievementNames[id]}</div>
+                </div>
+            `).join('');
+        }
+        
+        window.setAvatar = function(idx) {
+            users[currentUser].avatar = idx;
+            saveState();
+            renderProfile();
+            document.getElementById('profileAvatar').textContent = ["👤", "🌱", "🤖", "💚", "🌿", "🏆"][idx];
+        };
+        
+        // Navigation
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            
+            if (screenId === 'homeScreen') renderHome();
+            if (screenId === 'lessonsScreen') renderLessons();
+            if (screenId === 'quizzesScreen') renderQuizzes();
+            if (screenId === 'profileScreen') renderProfile();
+            
+            const nav = document.getElementById('bottomNav');
+            nav.style.display = ['loginScreen', 'registerScreen', 'lessonContentScreen', 'quizScreen'].includes(screenId) ? 'none' : 'flex';
+        }
+        
+        // Event listeners
+        document.getElementById('loginBtn').onclick = () => {
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+            if (!username || !password) {
+                document.getElementById('loginError').style.display = 'block';
+                document.getElementById('loginError').textContent = 'Vui lòng nhập đầy đủ!';
+                return;
+            }
+            if (!users[username] || users[username].password !== password) {
+                document.getElementById('loginError').style.display = 'block';
+                document.getElementById('loginError').textContent = 'Sai tên đăng nhập hoặc mật khẩu!';
+                return;
+            }
+            currentUser = username;
+            saveState();
+            showScreen('homeScreen');
+        };
+        
+        document.getElementById('registerBtn').onclick = () => {
+            const username = document.getElementById('registerUsername').value.trim();
+            const password = document.getElementById('registerPassword').value.trim();
+            const confirm = document.getElementById('confirmPassword').value.trim();
+            if (!username || !password) {
+                document.getElementById('registerError').style.display = 'block';
+                document.getElementById('registerError').textContent = 'Vui lòng nhập đầy đủ!';
+                return;
+            }
+            if (password !== confirm) {
+                document.getElementById('registerError').style.display = 'block';
+                document.getElementById('registerError').textContent = 'Mật khẩu xác nhận không khớp!';
+                return;
+            }
+            if (users[username]) {
+                document.getElementById('registerError').style.display = 'block';
+                document.getElementById('registerError').textContent = 'Tên đăng nhập đã tồn tại!';
+                return;
+            }
+            users[username] = { username, password, points: 0, completedLessons: [], quizScores: {}, achievements: [], avatar: 0 };
+            currentUser = username;
+            saveState();
+            showScreen('homeScreen');
+        };
+        
+        document.getElementById('goToRegister').onclick = () => showScreen('registerScreen');
+        document.getElementById('goToLogin').onclick = () => showScreen('loginScreen');
+        document.getElementById('lessonBackBtn').onclick = () => showScreen('lessonsScreen');
+        document.getElementById('quizBackBtn').onclick = () => showScreen('quizzesScreen');
+        document.getElementById('closeResultBtn').onclick = () => {
+            document.getElementById('resultModal').classList.remove('active');
+            showScreen('quizzesScreen');
+        };
+        document.getElementById('logoutBtn').onclick = () => {
+            currentUser = null;
+            saveState();
+            showScreen('loginScreen');
+        };
+        document.getElementById('resetProgressBtn').onclick = () => {
+            if (confirm("Bạn có chắc muốn đặt lại tiến độ? Mọi điểm số và thành tựu sẽ bị xóa!")) {
+                users[currentUser] = { ...users[currentUser], points: 0, completedLessons: [], quizScores: {}, achievements: [] };
+                saveState();
+                renderHome();
+                renderLessons();
+                renderQuizzes();
+                renderProfile();
+                alert("✅ Đã đặt lại tiến độ!");
+            }
+        };
+        
+        document.getElementById('sendBtn').onclick = () => {
+            const input = document.getElementById('chatInput');
+            const msg = input.value.trim();
+            if (!msg) return;
+            const chat = document.getElementById('chatMessages');
+            chat.innerHTML += `<div class="message user">${msg}</div>`;
+            setTimeout(() => {
+                const response = getBotResponse(msg);
+                chat.innerHTML += `<div class="message bot">${response}</div>`;
+                chat.scrollTop = chat.scrollHeight;
+            }, 300);
+            input.value = '';
+            chat.scrollTop = chat.scrollHeight;
+        };
+        
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.onclick = () => showScreen(item.dataset.screen);
+        });
+        
+        // Khởi tạo
+        loadState();
+        if (!currentUser) showScreen('loginScreen');
+        else showScreen('homeScreen');
+    </script>
+</body>
+</html>
